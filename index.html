@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Jiu-Jitsu Outfitters | Premium BJJ Gear</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jiu-Jitsu Outfitters – Premium BJJ Gis, Rash Guards, MMA Gear & Accessories for every practitioner.">
+    <link rel="stylesheet" href="jiu-header.css">
+    <link rel="stylesheet" href="jiu-footer.css">
+    <link rel="stylesheet" href="jiu.css">
+    <link rel="stylesheet" href="responsive.css">
+  </head>
+
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="left-section">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <img src="hamburger-menu.png" alt="Menu" class="menu-icon">
+        </button>
+        <a href="index.html">
+          <img src="jiu logo.jpg" class="logo-image" alt="Jiu-Jitsu Outfitters Logo">
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="wholesale.html" class="nav-link">Wholesale</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="middle-section">
+        <input class="search-section" type="search" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-button" id="searchBtn" aria-label="Search">
+          <img src="search.svg" alt="Search">
+        </button>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="right-section">
+        <div class="cart-section" id="cartToggle" role="button" tabindex="0" aria-label="Open cart">
+          <div class="cart-icon-wrap">
+            <img class="cart-img" src="cart-icon.png" alt="Cart">
+            <span class="cart-badge" id="cartBadge">0</span>
+          </div>
+          <span class="cart-label">Cart</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <aside class="mobile-nav" id="mobileNav">
+      <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+      <img src="jiu logo.jpg" class="mobile-logo" alt="Logo">
+      <nav>
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="shop.html" class="mobile-nav-link">Shop</a>
+        <a href="wholesale.html" class="mobile-nav-link">Wholesale</a>
+        <a href="about.html" class="mobile-nav-link">About Us</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+      </nav>
+    </aside>
+
+    <!-- Cart Drawer -->
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="cart-drawer-header">
+        <h3>Your Cart</h3>
+        <button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close cart">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+        <a href="contact.html" class="btn-primary cart-checkout-btn">Checkout / Order</a>
+      </div>
+    </aside>
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-tagline">Premium Martial Arts Gear</p>
+        <h1 class="hero-title">Jiu-Jitsu Outfitters</h1>
+        <p class="hero-sub">Train harder. Gear smarter. Built for fighters, by fighters.</p>
+        <div class="hero-actions">
+          <a href="shop.html" class="btn-primary">Shop Now</a>
+          <a href="wholesale.html" class="btn-primary" style="background:#115d70;border-color:#115d70;">Wholesale &amp; Custom</a>
+          <a href="about.html" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-scroll-indicator">
+        <span></span>
+      </div>
+    </section>
+
+    <!-- ===== BRAND PROMISE STRIP ===== -->
+    <section class="strip-banner">
+      <div class="strip-item">🥋 Premium Gi Fabric</div>
+      <div class="strip-item">🚚 Worldwide Shipping</div>
+      <div class="strip-item">🏆 Competition Ready</div>
+      <div class="strip-item">🤝 Custom &amp; Wholesale</div>
+      <div class="strip-item">⭐ 5-Star Quality</div>
+    </section>
+
+    <!-- ===== ABOUT PREVIEW ===== -->
+    <section class="about-preview" id="about-preview">
+      <div class="about-preview-image">
+        <img src="fighter.png" alt="BJJ Fighter" class="about-img">
+      </div>
+      <div class="about-preview-content">
+        <span class="section-label">Who We Are</span>
+        <h2 class="section-title">Built for the Mat. Made to Last.</h2>
+        <p>Jiu-Jitsu Outfitters is a martial-arts apparel and equipment brand dedicated to providing high-quality products for Brazilian Jiu-Jitsu, Judo, MMA, grappling, training, and athletic wear.</p>
+        <p>We focus on creating reliable, comfortable, and durable products designed for real training and everyday use — from BJJ Gis and rash guards to gloves, bags, and accessories.</p>
+        <a href="about.html" class="btn-outline">Learn More</a>
+      </div>
+    </section>
+
+    <!-- ===== FEATURED PRODUCTS ===== -->
+    <section class="products-section" id="products">
+      <div class="section-header">
+        <span class="section-label">Our Gear</span>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-desc">Handpicked favourites — trusted by practitioners around the world.</p>
+      </div>
+
+      <div class="product-grid">
+
+        <div class="product-card" data-name="BJJ Gi Bag Pack" data-price="49.99">
+          <div class="product-image-wrap">
+            <img src="BJJ_Gi_Bag_Pack.jpg" class="product-image" alt="BJJ Gi Bag Pack">
+            <div class="product-badge">Best Seller</div>
+            <button class="quick-add" onclick="addToCart('BJJ Gi Bag Pack', 49.99, this)">+ Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">BJJ Gi Bag Pack</h3>
+            <p class="product-desc">Premium quality gear bag — spacious, durable &amp; gym-ready.</p>
+            <div class="product-footer">
+              <span class="product-price">$49.99</span>
+              <button class="btn-add" onclick="addToCart('BJJ Gi Bag Pack', 49.99, this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Competition BJJ Gi" data-price="89.99">
+          <div class="product-image-wrap">
+            <img src="Competition_BJJ_Gi.jpg" class="product-image" alt="Competition BJJ Gi">
+            <div class="product-badge new">New</div>
+            <button class="quick-add" onclick="addToCart('Competition BJJ Gi', 89.99, this)">+ Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Competition BJJ Gi</h3>
+            <p class="product-desc">IBJJF-approved, lightweight pearl weave construction.</p>
+            <div class="product-footer">
+              <span class="product-price">$89.99</span>
+              <button class="btn-add" onclick="addToCart('Competition BJJ Gi', 89.99, this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="Rash Guard Long Sleeve" data-price="34.99">
+          <div class="product-image-wrap">
+            <img src="Long-Sleeve-rash-guard.jpg" class="product-image" alt="Rash Guard Long Sleeve">
+            <button class="quick-add" onclick="addToCart('Rash Guard Long Sleeve', 34.99, this)">+ Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">Rash Guard Long Sleeve</h3>
+            <p class="product-desc">4-way stretch, anti-microbial, sublimation printed.</p>
+            <div class="product-footer">
+              <span class="product-price">$34.99</span>
+              <button class="btn-add" onclick="addToCart('Rash Guard Long Sleeve', 34.99, this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-name="MMA Fight Shorts" data-price="29.99">
+          <div class="product-image-wrap">
+            <img src="MMA_fight_shorts.jpg" class="product-image" alt="MMA Fight Shorts">
+            <div class="product-badge sale">Sale</div>
+            <button class="quick-add" onclick="addToCart('MMA Fight Shorts', 29.99, this)">+ Add to Cart</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">MMA Fight Shorts</h3>
+            <p class="product-desc">Flexible split seam, quick-dry fabric — built for movement.</p>
+            <div class="product-footer">
+              <span class="product-price">$29.99</span>
+              <button class="btn-add" onclick="addToCart('MMA Fight Shorts', 29.99, this)">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="products-cta">
+        <a href="shop.html" class="btn-primary">View All Products</a>
+      </div>
+    </section>
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories-section">
+      <div class="section-header">
+        <span class="section-label">Browse By Category</span>
+        <h2 class="section-title">What We Offer</h2>
+      </div>
+      <div class="categories-grid">
+        <a href="shop.html#gis" class="cat-card">
+          <span class="cat-icon">🥋</span>
+          <h3>Gis &amp; Uniforms</h3>
+          <p>BJJ, Judo — Adult &amp; Kids</p>
+        </a>
+        <a href="shop.html#rashguards" class="cat-card">
+          <span class="cat-icon">👕</span>
+          <h3>Rash Guards &amp; Spats</h3>
+          <p>No-Gi training essentials</p>
+        </a>
+        <a href="shop.html#gloves" class="cat-card">
+          <span class="cat-icon">🥊</span>
+          <h3>Gloves &amp; Protection</h3>
+          <p>MMA, sparring &amp; grappling</p>
+        </a>
+        <a href="shop.html#apparel" class="cat-card">
+          <span class="cat-icon">👟</span>
+          <h3>Lifestyle Apparel</h3>
+          <p>Tees, hoodies &amp; joggers</p>
+        </a>
+        <a href="shop.html#bags" class="cat-card">
+          <span class="cat-icon">🎒</span>
+          <h3>Bags &amp; Accessories</h3>
+          <p>Gi bags, belts &amp; more</p>
+        </a>
+        <a href="wholesale.html" class="cat-card">
+          <span class="cat-icon">🏭</span>
+          <h3>Custom &amp; Wholesale</h3>
+          <p>Academy &amp; brand orders</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCT DETAILS SHOWCASE ===== -->
+    <section class="showcase-section" id="details">
+      <div class="section-header">
+        <span class="section-label">In Detail</span>
+        <h2 class="section-title">Product Highlights</h2>
+        <p class="section-desc">Every product is built to perform. Here's what makes our gear stand out.</p>
+      </div>
+
+      <div class="showcase-grid">
+
+        <article class="showcase-card">
+          <img class="showcase-img" src="BJJ_Gi_Bag_Pack.jpg" alt="Gi Bag Pack">
+          <div class="showcase-body">
+            <h3>🥋 Gi Bag Pack — Built for Every Training Day</h3>
+            <p>Keep your BJJ Gi, belt, gloves, and training essentials organized in one durable bag.</p>
+            <ul class="feature-list">
+              <li>✅ Spacious &amp; practical main compartment</li>
+              <li>✅ Strong, durable materials with reinforced stitching</li>
+              <li>✅ Comfortable carry handles and shoulder straps</li>
+              <li>✅ Perfect for BJJ, Jiu-Jitsu &amp; martial arts training</li>
+              <li>✅ Clean &amp; professional design</li>
+              <li>✅ Great for gym, academy &amp; travel</li>
+            </ul>
+            <button class="btn-primary" onclick="addToCart('BJJ Gi Bag Pack', 49.99, this)">Add to Cart — $49.99</button>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <img class="showcase-img" src="Competition_BJJ_Gi.jpg" alt="Competition BJJ Gi">
+          <div class="showcase-body">
+            <h3>🥋 Competition BJJ Gi — IBJJF Approved</h3>
+            <p>Crafted for competitors who demand precision, comfort, and durability on the mat.</p>
+            <ul class="feature-list">
+              <li>✅ 450gsm pearl weave jacket fabric</li>
+              <li>✅ 10oz ripstop pants — lightweight &amp; tough</li>
+              <li>✅ Pre-shrunk cotton blend</li>
+              <li>✅ Reinforced knees and collar</li>
+              <li>✅ Available: A0 – A5, M0 – M4, Kids sizes</li>
+              <li>✅ IBJJF &amp; SJJIF competition compliant</li>
+            </ul>
+            <button class="btn-primary" onclick="addToCart('Competition BJJ Gi', 89.99, this)">Add to Cart — $89.99</button>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <img class="showcase-img" src="Rash_guards.jpg" alt="Rash Guard">
+          <div class="showcase-body">
+            <h3>👕 Rash Guard — No-Gi Performance</h3>
+            <p>Engineered for no-gi training, MMA, and everyday grappling.</p>
+            <ul class="feature-list">
+              <li>✅ 4-way stretch polyester-spandex blend</li>
+              <li>✅ Moisture-wicking &amp; anti-microbial</li>
+              <li>✅ Full sublimation printing — colours won't fade</li>
+              <li>✅ Flatlock stitching — no chafe zones</li>
+              <li>✅ Available in short &amp; long sleeve</li>
+              <li>✅ Custom designs available for teams &amp; academies</li>
+            </ul>
+            <button class="btn-primary" onclick="addToCart('Rash Guard Long Sleeve', 34.99, this)">Add to Cart — $34.99</button>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <img class="showcase-img" src="MMA_gloves.jpg" alt="MMA Gloves">
+          <div class="showcase-body">
+            <h3>🥊 MMA Gloves — Training &amp; Sparring</h3>
+            <p>Built to protect while giving you the dexterity for grappling and striking.</p>
+            <ul class="feature-list">
+              <li>✅ Premium synthetic leather shell</li>
+              <li>✅ Multi-layered foam padding</li>
+              <li>✅ Open-palm for grappling &amp; ground work</li>
+              <li>✅ Secure velcro wrist wrap closure</li>
+              <li>✅ Sizes: S/M, L/XL, XXL</li>
+              <li>✅ Ideal for MMA, BJJ, Muay Thai sparring</li>
+            </ul>
+            <button class="btn-primary" onclick="addToCart('MMA Gloves', 39.99, this)">Add to Cart — $39.99</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials-section">
+      <div class="section-header">
+        <span class="section-label">What They Say</span>
+        <h2 class="section-title">Customer Reviews</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The Gi quality is outstanding — I've washed mine over 50 times and it still fits perfectly. Worth every penny."</p>
+          <div class="reviewer">— Ahmed K., BJJ Blue Belt</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"We ordered custom Gis for our academy. Fast turnaround, excellent embroidery, and the team was incredibly helpful."</p>
+          <div class="reviewer">— Coach Maria, Gracie Academy</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The rash guards are super comfortable and the print hasn't faded at all. Already ordered 3 more for my team."</p>
+          <div class="reviewer">— Daniel R., No-Gi Competitor</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA BANNER ===== -->
+    <section class="cta-banner">
+      <div class="cta-content">
+        <h2>Ready to Elevate Your Training?</h2>
+        <p>Custom orders, wholesale inquiries, academy gear packages — we've got you covered.</p>
+        <div class="cta-actions">
+          <a href="shop.html" class="btn-primary">Shop Now</a>
+          <a href="wholesale.html" class="btn-primary" style="background:#0a0a0a;border-color:#0a0a0a;">Wholesale Tiers</a>
+          <a href="contact.html" class="btn-outline-light">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="jiu logo.jpg" class="footer-logo" alt="Jiu-Jitsu Outfitters">
+          <p class="footer-brand-name">Jiu-Jitsu Outfitters</p>
+          <p class="footer-tagline">Train Hard. Gear Smart. Represent Your Journey.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/jiu_jitsu_outfitters/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">📸 Instagram</a>
+            <a href="https://www.tiktok.com/@jiujitsuoutfitters?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">🎵 TikTok</a>
+            <a href="https://web.facebook.com/profile.php?id=61592339592235" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">📘 Facebook</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Navigate</h4>
+          <a href="index.html" class="footer-link">Home</a>
+          <a href="shop.html" class="footer-link">Shop</a>
+          <a href="wholesale.html" class="footer-link">Wholesale</a>
+          <a href="about.html" class="footer-link">About Us</a>
+          <a href="contact.html" class="footer-link">Contact</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Products</h4>
+          <a href="shop.html#gis" class="footer-link">BJJ &amp; Judo Gis</a>
+          <a href="shop.html#rashguards" class="footer-link">Rash Guards</a>
+          <a href="shop.html#gloves" class="footer-link">MMA Gloves</a>
+          <a href="shop.html#bags" class="footer-link">Gi Bags</a>
+          <a href="shop.html#apparel" class="footer-link">Apparel</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Business</h4>
+          <a href="wholesale.html" class="footer-link">Wholesale Program</a>
+          <a href="wholesale.html#custom" class="footer-link">Custom Academy Gear</a>
+          <a href="contact.html" class="footer-link">Request Quote</a>
+          <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="footer-link">WhatsApp Direct</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact</h4>
+          <p class="footer-link">📧 <a href="mailto:storixamaker@gmail.com" style="color:inherit;">storixamaker@gmail.com</a></p>
+          <p class="footer-link">📞 <a href="tel:+923167137606" style="color:inherit;">+923167137606</a></p>
+          <p class="footer-link">💬 <a href="https://wa.me/923167137606" target="_blank" rel="noopener" style="color:#ffad32;font-weight:600;">Chat on WhatsApp</a></p>
+          <p class="footer-link">🌍 Ships Worldwide</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Jiu-Jitsu Outfitters. All rights reserved.</p>
+        <p>Built for fighters, by fighters. 🥋</p>
+      </div>
+    </footer>
+
+    <script src="jiu.js"></script>
+  </body>
+</html>

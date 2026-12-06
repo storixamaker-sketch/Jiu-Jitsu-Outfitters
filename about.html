@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>About Us | Jiu-Jitsu Outfitters</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about Jiu-Jitsu Outfitters – our story, mission, and commitment to premium BJJ gear.">
+  <link rel="stylesheet" href="jiu-header.css">
+  <link rel="stylesheet" href="jiu-footer.css">
+  <link rel="stylesheet" href="jiu.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    /* ---- PAGE-SPECIFIC ---- */
+    .page-hero {
+      margin-top: var(--header-h, 72px);
+      background: var(--black, #0a0a0a);
+      background-image: url('fight.png');
+      background-size: cover;
+      background-position: center top;
+      position: relative;
+      padding: 100px 60px;
+      text-align: center;
+      color: #fff;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+    }
+    .page-hero * { position: relative; z-index: 1; }
+    .page-hero .breadcrumb { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+    .page-hero .breadcrumb a { color: #ffad32; }
+    .page-hero h1 { font-size: clamp(32px,5vw,56px); font-weight: 900; letter-spacing: 2px; margin-bottom: 14px; }
+    .page-hero p  { font-size: 17px; color: rgba(255,255,255,0.8); max-width: 540px; }
+
+    .about-page { padding: 90px 60px; }
+
+    .about-blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-bottom: 80px;
+    }
+    .about-blocks.reverse { direction: rtl; }
+    .about-blocks.reverse > * { direction: ltr; }
+
+    .about-block-img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.12);
+    }
+    .about-block-text h2 { font-size: 32px; font-weight: 800; margin-bottom: 20px; color: #0a0a0a; }
+    .about-block-text h2::after {
+      content: ''; display: block; width: 50px; height: 4px;
+      background: #ffad32; border-radius: 4px; margin-top: 10px;
+    }
+    .about-block-text p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: #555;
+      margin-bottom: 16px;
+    }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      background: #0a0a0a;
+      padding: 60px;
+      border-radius: 16px;
+      margin-bottom: 80px;
+      text-align: center;
+    }
+    .stat-item h3 { font-size: 44px; font-weight: 900; color: #ffad32; }
+    .stat-item p  { font-size: 14px; color: rgba(255,255,255,0.65); margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* Values */
+    .values-section { margin-bottom: 80px; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .value-card {
+      padding: 36px 28px;
+      border: 1.5px solid #eee;
+      border-radius: 12px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .value-card:hover { border-color: #ffad32; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    .value-icon { font-size: 36px; margin-bottom: 14px; }
+    .value-card h4 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .value-card p  { font-size: 14px; color: #666; line-height: 1.7; }
+
+    /* Team */
+    .team-section { margin-bottom: 80px; }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 120px; height: 120px; border-radius: 50%;
+      background: #f0f0f0;
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      border: 3px solid #ffad32;
+    }
+    .team-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+    .team-card p  { font-size: 13px; color: #888; }
+
+    @media (max-width: 900px) {
+      .about-page { padding: 60px 24px; }
+      .about-blocks { grid-template-columns: 1fr; gap: 32px; }
+      .about-blocks.reverse { direction: ltr; }
+      .about-block-img { height: 280px; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="left-section">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+        <img src="hamburger-menu.png" alt="Menu" class="menu-icon">
+      </button>
+      <a href="index.html">
+        <img src="jiu logo.jpg" class="logo-image" alt="Logo">
+      </a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="wholesale.html" class="nav-link">Wholesale</a>
+      <a href="about.html" class="nav-link active">About Us</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="middle-section">
+      <input class="search-section" type="search" id="searchInput" placeholder="Search products…" autocomplete="off">
+      <button class="search-button" id="searchBtn" aria-label="Search">
+        <img src="search.svg" alt="Search">
+      </button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="right-section">
+      <div class="cart-section" id="cartToggle" role="button" tabindex="0">
+        <div class="cart-icon-wrap">
+          <img class="cart-img" src="cart-icon.png" alt="Cart">
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <span class="cart-label">Cart</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+    <img src="jiu logo.jpg" class="mobile-logo" alt="Logo">
+    <nav>
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop</a>
+      <a href="wholesale.html" class="mobile-nav-link">Wholesale</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </nav>
+  </aside>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>Your Cart</h3>
+      <button class="cart-drawer-close" id="cartDrawerClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+      <a href="contact.html" class="btn-primary cart-checkout-btn">Checkout / Order</a>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <p class="breadcrumb"><a href="index.html">Home</a> → About Us</p>
+    <h1>Our Story</h1>
+    <p>Built for fighters. Powered by passion. Committed to quality.</p>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="about-page">
+
+    <!-- Block 1: Who We Are -->
+    <div class="about-blocks">
+      <img src="fighter.png" alt="BJJ Practitioner" class="about-block-img">
+      <div class="about-block-text">
+        <h2>Who We Are</h2>
+        <p>Jiu-Jitsu Outfitters is a martial-arts apparel and equipment brand dedicated to providing high-quality products for Brazilian Jiu-Jitsu, Judo, MMA, grappling, training, and athletic wear.</p>
+        <p>We focus on creating reliable, comfortable, and durable products designed for real training and everyday use. Our range includes BJJ and Judo Gis for adults and kids, rash guards, spats, fight shorts, MMA gloves, T-shirts, hoodies, joggers, gi bags, belts, and other martial-arts accessories.</p>
+        <p>We pay close attention to fabric quality, stitching, fitting, finishing, and overall durability to ensure our products can meet the demands of athletes, practitioners, academies, and teams.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-item"><h3>500+</h3><p>Products Shipped</p></div>
+      <div class="stat-item"><h3>30+</h3><p>Countries Served</p></div>
+      <div class="stat-item"><h3>100+</h3><p>Academies Partnered</p></div>
+      <div class="stat-item"><h3>5★</h3><p>Avg. Rating</p></div>
+    </div>
+
+    <!-- Block 2: Our Mission -->
+    <div class="about-blocks reverse">
+      <img src="GI bag pack.jpg" alt="Gear" class="about-block-img">
+      <div class="about-block-text">
+        <h2>Our Mission</h2>
+        <p>Jiu-Jitsu Outfitters works with brands, academies, teams, retailers, and businesses looking for custom martial-arts apparel and manufacturing solutions. We support customized designs, patches, embroidery, colors, branding, samples, and small test orders according to customer requirements.</p>
+        <p>Our goal is to build long-term relationships by providing consistent quality, clear communication, flexible solutions, and products that match each customer's needs.</p>
+        <p>Whether you are an individual practitioner looking for training gear or a growing martial-arts brand looking for a reliable manufacturing partner, Jiu-Jitsu Outfitters is focused on delivering products made with quality, performance, and attention to detail.</p>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px;">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="values-section">
+      <div class="section-header" style="text-align:left;">
+        <span class="section-label">What Drives Us</span>
+        <h2 class="section-title">Our Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🎯</div>
+          <h4>Quality First</h4>
+          <p>Every product is tested for durability, stitching, and fit before it leaves our facility. We refuse to cut corners.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <h4>Partnership</h4>
+          <p>We build lasting relationships with academies, brands, and practitioners — not just one-off transactions.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🎨</div>
+          <h4>Customization</h4>
+          <p>Your brand, your vision. We offer full customization from colors and patches to embroidery and branding.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌍</div>
+          <h4>Global Reach</h4>
+          <p>We ship worldwide, ensuring practitioners everywhere have access to premium BJJ gear.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">💡</div>
+          <h4>Innovation</h4>
+          <p>Constantly improving our fabrics, cuts, and designs to keep you ahead on and off the mat.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🥋</div>
+          <h4>Martial Arts DNA</h4>
+          <p>Built by practitioners who understand what real training demands — not just business people.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="team-section">
+      <div class="section-header" style="text-align:left;">
+        <span class="section-label">The People Behind It</span>
+        <h2 class="section-title">Our Team</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">🥋</div>
+          <h4>Founder & Head Designer</h4>
+          <p>BJJ Black Belt | 15+ years on the mat<br>Leads product vision and design.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🏭</div>
+          <h4>Production Manager</h4>
+          <p>Expert in Gi construction & quality control<br>Oversees every stitch.</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🌍</div>
+          <h4>Wholesale & Partnerships</h4>
+          <p>Connects academies & brands worldwide<br>Your first contact for custom orders.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="cta-content">
+      <h2>Ready to Train in Better Gear?</h2>
+      <p>Browse our full product lineup or reach out for custom academy orders.</p>
+      <div class="cta-actions">
+        <a href="shop.html" class="btn-primary">Shop Now</a>
+        <a href="contact.html" class="btn-outline-light">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="jiu logo.jpg" class="footer-logo" alt="Logo">
+        <p class="footer-brand-name">Jiu-Jitsu Outfitters</p>
+        <p class="footer-tagline">Train Hard. Gear Smart. Represent Your Journey.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jiu_jitsu_outfitters/" target="_blank" rel="noopener" class="social-link">📸 Instagram</a>
+          <a href="https://www.tiktok.com/@jiujitsuoutfitters?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="social-link">🎵 TikTok</a>
+          <a href="https://web.facebook.com/profile.php?id=61592339592235" target="_blank" rel="noopener" class="social-link">📘 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Navigate</h4>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="shop.html" class="footer-link">Shop</a>
+        <a href="wholesale.html" class="footer-link">Wholesale</a>
+        <a href="about.html" class="footer-link">About Us</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Products</h4>
+        <a href="shop.html#gis" class="footer-link">BJJ &amp; Judo Gis</a>
+        <a href="shop.html#rashguards" class="footer-link">Rash Guards</a>
+        <a href="shop.html#gloves" class="footer-link">MMA Gloves</a>
+        <a href="shop.html#bags" class="footer-link">Gi Bags</a>
+        <a href="shop.html#apparel" class="footer-link">Apparel</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Business</h4>
+        <a href="wholesale.html" class="footer-link">Wholesale Program</a>
+        <a href="wholesale.html#custom" class="footer-link">Custom Academy Gear</a>
+        <a href="contact.html" class="footer-link">Request Quote</a>
+        <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="footer-link">WhatsApp Direct</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact</h4>
+        <p class="footer-link">📧 <a href="mailto:storixamaker@gmail.com" style="color:inherit;">storixamaker@gmail.com</a></p>
+        <p class="footer-link">📞 <a href="tel:+923167137606" style="color:inherit;">+923167137606</a></p>
+        <p class="footer-link">💬 <a href="https://wa.me/923167137606" target="_blank" rel="noopener" style="color:#ffad32;font-weight:600;">Chat on WhatsApp</a></p>
+        <p class="footer-link">🌍 Ships Worldwide</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jiu-Jitsu Outfitters. All rights reserved.</p>
+      <p>Built for fighters, by fighters. 🥋</p>
+    </div>
+  </footer>
+
+  <script src="jiu.js"></script>
+</body>
+</html>

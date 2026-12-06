@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Contact &amp; Orders | Jiu-Jitsu Outfitters</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="jiu-header.css">
+  <link rel="stylesheet" href="jiu-footer.css">
+  <link rel="stylesheet" href="jiu.css">
+  <link rel="stylesheet" href="responsive.css">
+  <style>
+    .page-hero {
+      margin-top: var(--header-h, 72px);
+      background: #0a0a0a;
+      background-image: url('fight.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 90px 60px;
+      text-align: center;
+      color: #fff;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.65); }
+    .page-hero * { position: relative; z-index: 1; }
+    .page-hero .breadcrumb { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+    .page-hero .breadcrumb a { color: #ffad32; }
+    .page-hero h1 { font-size: clamp(32px,5vw,52px); font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; }
+    .page-hero p  { font-size: 16px; color: rgba(255,255,255,0.8); }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      padding: 80px 60px;
+      align-items: start;
+    }
+
+    /* Info Panel */
+    .contact-info h2 { font-size: 28px; font-weight: 800; margin-bottom: 20px; }
+    .contact-info h2::after {
+      content: ''; display: block; width: 50px; height: 4px;
+      background: #ffad32; border-radius: 4px; margin-top: 10px;
+    }
+    .contact-info p { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 24px; }
+
+    .info-cards { display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: #f8f8f8;
+      border-radius: 10px;
+      border-left: 4px solid #ffad32;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    a.info-card:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .info-card-icon { font-size: 28px; }
+    .info-card-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 2px; color: #0a0a0a; }
+    .info-card-text span  { font-size: 13px; color: #666; }
+
+    /* Wholesale / Custom boxes */
+    .service-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .service-card {
+      padding: 22px 20px;
+      border: 1.5px solid #eee;
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { border-color: #ffad32; box-shadow: 0 6px 20px rgba(0,0,0,0.07); }
+    .service-card h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .service-card p  { font-size: 13px; color: #777; line-height: 1.6; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+    }
+    .contact-form-wrap h2 { font-size: 24px; font-weight: 800; margin-bottom: 24px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      color: #333;
+      background: #fafafa;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #ffad32;
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 15px;
+      background: #ffad32;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: #c47f00; transform: translateY(-2px); }
+    .form-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 10px;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-whatsapp:hover { background: #1da851; transform: translateY(-2px); }
+
+    .form-error-msg {
+      display: none;
+      background: #fff2f2;
+      color: #c1121f;
+      border: 1px solid #f5c2c7;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+    }
+    .form-success .success-icon { font-size: 56px; margin-bottom: 14px; }
+    .form-success h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+    .form-success p  { color: #666; font-size: 15px; line-height: 1.6; }
+
+    .success-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .btn-email-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      background: #115d70;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-email-fallback:hover { background: #1a8099; }
+
+    @media (max-width: 900px) {
+      .contact-layout { grid-template-columns: 1fr; padding: 50px 24px; gap: 40px; }
+      .service-cards  { grid-template-columns: 1fr; }
+      .form-row       { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 28px 20px; }
+    }
+
+    /* Wholesale anchor */
+    #wholesale, #custom { scroll-margin-top: 90px; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="left-section">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><img src="hamburger-menu.png" alt="Menu" class="menu-icon"></button>
+      <a href="index.html"><img src="jiu logo.jpg" class="logo-image" alt="Logo"></a>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="shop.html" class="nav-link">Shop</a>
+      <a href="wholesale.html" class="nav-link">Wholesale</a>
+      <a href="about.html" class="nav-link">About Us</a>
+      <a href="contact.html" class="nav-link active">Contact</a>
+    </nav>
+    <div class="middle-section">
+      <input class="search-section" type="search" id="searchInput" placeholder="Search products…" autocomplete="off">
+      <button class="search-button" id="searchBtn" aria-label="Search"><img src="search.svg" alt="Search"></button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="right-section">
+      <div class="cart-section" id="cartToggle" role="button" tabindex="0" aria-label="Open cart">
+        <div class="cart-icon-wrap">
+          <img class="cart-img" src="cart-icon.png" alt="Cart">
+          <span class="cart-badge" id="cartBadge">0</span>
+        </div>
+        <span class="cart-label">Cart</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">✕</button>
+    <img src="jiu logo.jpg" class="mobile-logo" alt="Logo">
+    <nav>
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop</a>
+      <a href="wholesale.html" class="mobile-nav-link">Wholesale</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </nav>
+  </aside>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button class="cart-drawer-close" id="cartDrawerClose" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+      <a href="contact.html" class="btn-primary cart-checkout-btn">Checkout / Order</a>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <p class="breadcrumb"><a href="index.html">Home</a> → Contact</p>
+    <h1>Get In Touch</h1>
+    <p>Orders, wholesale, custom gear, or just a question — we're here.</p>
+  </section>
+
+  <!-- CONTACT CONTENT -->
+  <div class="contact-layout">
+
+    <!-- Left Info -->
+    <div class="contact-info">
+      <h2>Contact &amp; Order Info</h2>
+      <p>Have a question about our products? Want to place a bulk or custom order for your academy? Fill out the form or reach us directly on WhatsApp and we'll get back to you within 24 hours.</p>
+
+      <div class="info-cards">
+        <a href="mailto:storixamaker@gmail.com" class="info-card">
+          <div class="info-card-icon">📧</div>
+          <div class="info-card-text">
+            <strong>Email Us</strong>
+            <span>storixamaker@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="info-card">
+          <div class="info-card-icon">📞</div>
+          <div class="info-card-text">
+            <strong>Call / WhatsApp</strong>
+            <span>+92 316 7137606 (Tap to chat)</span>
+          </div>
+        </a>
+        <a href="https://www.instagram.com/jiu_jitsu_outfitters/" target="_blank" rel="noopener" class="info-card">
+          <div class="info-card-icon">📸</div>
+          <div class="info-card-text">
+            <strong>Instagram DM</strong>
+            <span>@jiu_jitsu_outfitters</span>
+          </div>
+        </a>
+        <a href="https://www.tiktok.com/@jiujitsuoutfitters?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="info-card">
+          <div class="info-card-icon">🎵</div>
+          <div class="info-card-text">
+            <strong>TikTok</strong>
+            <span>@jiujitsuoutfitters</span>
+          </div>
+        </a>
+        <a href="https://web.facebook.com/profile.php?id=61592339592235" target="_blank" rel="noopener" class="info-card">
+          <div class="info-card-icon">📘</div>
+          <div class="info-card-text">
+            <strong>Facebook</strong>
+            <span>Jiu-Jitsu Outfitters Page</span>
+          </div>
+        </a>
+        <div class="info-card">
+          <div class="info-card-icon">🌍</div>
+          <div class="info-card-text">
+            <strong>Shipping</strong>
+            <span>Worldwide — processing 10–20 business days</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-cards" style="margin-top:36px;">
+        <div class="service-card" id="wholesale">
+          <h4>🏭 Wholesale Orders</h4>
+          <p>Minimum 100 units per style. Factory-direct bulk pricing for academies, gyms, and retailers. See our <a href="wholesale.html" style="color:#c47f00;font-weight:700;">Wholesale Catalog</a>.</p>
+        </div>
+        <div class="service-card" id="custom">
+          <h4>🎨 Custom Gear</h4>
+          <p>Full customization: colors, embroidery, patches, branding. Minimum 100 units per style. Samples available.</p>
+        </div>
+        <div class="service-card">
+          <h4>🏆 Academy Packages</h4>
+          <p>All-in-one gear packages for new academies — Gis, belts, rash guards, bags, and apparel.</p>
+        </div>
+        <div class="service-card">
+          <h4>📦 Sample Orders</h4>
+          <p>Receive a sample before committing to bulk. We offer sample ordering for new wholesale partners.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form -->
+    <div class="contact-form-wrap">
+      <h2>Send Us a Message</h2>
+      <div class="form-error-msg" id="formError"></div>
+      <form id="contactForm" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" placeholder="+92 316 7137606">
+        </div>
+
+        <div class="form-group">
+          <label for="inquiryType">Inquiry Type *</label>
+          <select id="inquiryType" name="inquiryType" required>
+            <option value="">— Select an option —</option>
+            <option value="Retail Order">Retail Order</option>
+            <option value="Wholesale Inquiry">Wholesale Inquiry</option>
+            <option value="Custom / Branded Gear">Custom / Branded Gear</option>
+            <option value="Academy Package">Academy Package</option>
+            <option value="Sample Request">Sample Request</option>
+            <option value="Other / General Question">Other / General Question</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="products">Products Interested In</label>
+          <input type="text" id="products" name="products" placeholder="e.g. 20x BJJ Gis (A2), custom rash guards…">
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" placeholder="Tell us about your order, academy size, design ideas, or any questions…" required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">Send Message 🥋</button>
+        <button type="button" class="btn-whatsapp" id="directWhatsappBtn">💬 Send Directly via WhatsApp</button>
+      </form>
+
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon" id="successIcon">✅</div>
+        <h3 id="successTitle">Message Sent!</h3>
+        <p id="successText">Thank you for reaching out. Your message has been sent to our inbox and we'll get back to you within 24 hours.</p>
+        <div class="success-actions">
+          <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="btn-whatsapp" id="successWhatsappLink">💬 Also Send via WhatsApp</a>
+          <a href="mailto:storixamaker@gmail.com" class="btn-email-fallback" id="successMailLink">📧 Open in Email App</a>
+          <a href="shop.html" class="btn-primary" style="margin-top:6px;">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="jiu logo.jpg" class="footer-logo" alt="Logo">
+        <p class="footer-brand-name">Jiu-Jitsu Outfitters</p>
+        <p class="footer-tagline">Train Hard. Gear Smart. Represent Your Journey.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jiu_jitsu_outfitters/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">📸 Instagram</a>
+          <a href="https://www.tiktok.com/@jiujitsuoutfitters?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="social-link" aria-label="TikTok">🎵 TikTok</a>
+          <a href="https://web.facebook.com/profile.php?id=61592339592235" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">📘 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Navigate</h4>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="shop.html" class="footer-link">Shop</a>
+        <a href="wholesale.html" class="footer-link">Wholesale</a>
+        <a href="about.html" class="footer-link">About Us</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Products</h4>
+        <a href="shop.html#gis" class="footer-link">BJJ &amp; Judo Gis</a>
+        <a href="shop.html#rashguards" class="footer-link">Rash Guards</a>
+        <a href="shop.html#gloves" class="footer-link">MMA Gloves</a>
+        <a href="shop.html#bags" class="footer-link">Gi Bags</a>
+        <a href="shop.html#apparel" class="footer-link">Apparel</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Business</h4>
+        <a href="wholesale.html" class="footer-link">Wholesale Program</a>
+        <a href="wholesale.html#custom" class="footer-link">Custom Academy Gear</a>
+        <a href="contact.html" class="footer-link">Request Quote</a>
+        <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="footer-link">WhatsApp Direct</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact</h4>
+        <p class="footer-link">📧 <a href="mailto:storixamaker@gmail.com" style="color:inherit;">storixamaker@gmail.com</a></p>
+        <p class="footer-link">📞 <a href="tel:+923167137606" style="color:inherit;">+923167137606</a></p>
+        <p class="footer-link">💬 <a href="https://wa.me/923167137606" target="_blank" rel="noopener" style="color:#ffad32;font-weight:600;">Chat on WhatsApp</a></p>
+        <p class="footer-link">🌍 Ships Worldwide</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jiu-Jitsu Outfitters. All rights reserved.</p>
+      <p>Built for fighters, by fighters. 🥋</p>
+    </div>
+  </footer>
+
+  <script src="jiu.js"></script>
+  <script>
+    const OWNER_EMAIL = 'storixamaker@gmail.com';
+    const OWNER_WHATSAPP = '923167137606';
+
+    // Pre-fill Products field if user has items in cart
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedCart = JSON.parse(localStorage.getItem('jjo_cart') || '[]');
+        const productsInput = document.getElementById('products');
+        const inquirySelect = document.getElementById('inquiryType');
+        if (savedCart.length > 0 && productsInput && !productsInput.value) {
+          const summary = savedCart.map(i => `${i.qty}x ${i.name} ($${i.price})`).join(', ');
+          const total = savedCart.reduce((s, i) => s + i.price * i.qty, 0).toFixed(2);
+          productsInput.value = `${summary} — Total: $${total}`;
+          if (inquirySelect && !inquirySelect.value) {
+            const hasWholesale = savedCart.some(i => i.name.includes('Wholesale') || (i.minQty && i.minQty >= 100));
+            inquirySelect.value = hasWholesale ? 'Wholesale Inquiry' : 'Retail Order';
+          }
+        }
+      } catch (err) {}
+    });
+
+    function validateContactForm(form) {
+      const errorBox = document.getElementById('formError');
+      errorBox.style.display = 'none';
+      const required = form.querySelectorAll('[required]');
+      let valid = true;
+
+      required.forEach(field => {
+        const val = field.value.trim();
+        const isEmailBad = field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+        if (!val || isEmailBad) {
+          field.style.borderColor = '#e63946';
+          valid = false;
+          field.addEventListener('input', () => { field.style.borderColor = ''; }, { once: true });
+        }
+      });
+
+      if (!valid) {
+        errorBox.textContent = 'Please fill in all required fields with a valid email address.';
+        errorBox.style.display = 'block';
+      }
+      return valid;
+    }
+
+    function buildFormattedMessage() {
+      const firstName   = document.getElementById('firstName').value.trim();
+      const lastName    = document.getElementById('lastName').value.trim();
+      const email       = document.getElementById('email').value.trim();
+      const phone       = document.getElementById('phone').value.trim() || 'Not provided';
+      const inquiryType = document.getElementById('inquiryType').value.trim();
+      const products    = document.getElementById('products').value.trim() || 'None specified';
+      const message     = document.getElementById('message').value.trim();
+
+      const text = [
+        `*New Inquiry — Jiu-Jitsu Outfitters*`,
+        `Name: ${firstName} ${lastName}`,
+        `Email: ${email}`,
+        `Phone/WhatsApp: ${phone}`,
+        `Inquiry Type: ${inquiryType}`,
+        `Products: ${products}`,
+        `Message: ${message}`
+      ].join('\n');
+
+      return { firstName, lastName, email, phone, inquiryType, products, message, text };
+    }
+
+    function updateFallbackLinks(data) {
+      const waLink = document.getElementById('successWhatsappLink');
+      const mailLink = document.getElementById('successMailLink');
+      const encodedText = encodeURIComponent(data.text);
+      const subject = encodeURIComponent(`[JJO ${data.inquiryType}] Message from ${data.firstName} ${data.lastName}`);
+      const body = encodeURIComponent(data.text.replace(/\*/g, ''));
+
+      if (waLink)   waLink.href   = `https://wa.me/${OWNER_WHATSAPP}?text=${encodedText}`;
+      if (mailLink) mailLink.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    // Direct WhatsApp button inside form
+    document.getElementById('directWhatsappBtn').addEventListener('click', function() {
+      const form = document.getElementById('contactForm');
+      if (!validateContactForm(form)) return;
+      const data = buildFormattedMessage();
+      window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(data.text)}`, '_blank', 'noopener');
+    });
+
+    // Main Form Submission (Email via FormSubmit.co + fallback to WhatsApp/Mailto)
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (!validateContactForm(this)) return;
+
+      const data = buildFormattedMessage();
+      updateFallbackLinks(data);
+
+      const submitBtn = document.getElementById('submitBtn');
+      const successBox = document.getElementById('formSuccess');
+      const successTitle = document.getElementById('successTitle');
+      const successText = document.getElementById('successText');
+
+      // When opened locally as file://, FormSubmit AJAX is blocked by browser/provider rules
+      if (window.location.protocol === 'file:') {
+        this.style.display = 'none';
+        successTitle.textContent = 'Ready to Send!';
+        successText.textContent = 'Because the site is opened locally (file://), choose WhatsApp or your Email App below to send this message directly to us. Once hosted online, this button emails us automatically!';
+        successBox.style.display = 'block';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: `${data.firstName} ${data.lastName}`,
+            email: data.email,
+            phone: data.phone,
+            inquiryType: data.inquiryType,
+            products: data.products,
+            message: data.message,
+            _subject: `[Jiu-Jitsu Outfitters] ${data.inquiryType} from ${data.firstName} ${data.lastName}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const json = await res.json();
+        if (!res.ok || json.success === 'false') {
+          throw new Error(json.message || 'Submission failed');
+        }
+
+        this.style.display = 'none';
+        successTitle.textContent = 'Message Sent!';
+        successText.textContent = `Thank you, ${data.firstName}! Your message has been emailed to ${OWNER_EMAIL}. We'll reply within 24 hours.`;
+        successBox.style.display = 'block';
+      } catch (err) {
+        this.style.display = 'none';
+        successTitle.textContent = 'Send via WhatsApp or Email';
+        successText.textContent = 'Direct web delivery could not complete right now — click below to send your pre-filled message immediately via WhatsApp or Email.';
+        successBox.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message 🥋';
+      }
+    });
+  </script>
+</body>
+</html>

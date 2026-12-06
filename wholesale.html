@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Wholesale &amp; Bulk Orders | Jiu-Jitsu Outfitters</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jiu-Jitsu Outfitters – Premium BJJ Gis, Rash Guards, MMA Gear & Accessories for every practitioner.">
+    <link rel="stylesheet" href="jiu-header.css">
+    <link rel="stylesheet" href="jiu-footer.css">
+    <link rel="stylesheet" href="jiu.css">
+    <link rel="stylesheet" href="responsive.css">
+     <style>
+    .page-hero {
+      margin-top: var(--header-h, 72px);
+      background: #0a0a0a;
+      background-image: url('fight.png');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      padding: 90px 60px;
+      text-align: center;
+      color: #fff;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+    }
+    .page-hero * { position: relative; z-index: 1; }
+    .page-hero .breadcrumb { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 12px; }
+    .page-hero .breadcrumb a { color: #ffad32; }
+    .page-hero h1 { font-size: clamp(32px,5vw,52px); font-weight: 900; letter-spacing: 2px; margin-bottom: 12px; }
+    .page-hero p  { font-size: 16px; color: rgba(255,255,255,0.8); }
+
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 50px 60px 80px;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .shop-sidebar {
+      position: sticky;
+      top: calc(var(--header-h, 72px) + 20px);
+    }
+    .filter-group { margin-bottom: 28px; }
+    .filter-group h4 {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #0a0a0a;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #ffad32;
+    }
+    .filter-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 14px;
+      background: none;
+      border: 1.5px solid #eee;
+      border-radius: 7px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.2s;
+      color: #333;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: #ffad32;
+      border-color: #ffad32;
+      color: #000;
+      font-weight: 700;
+    }
+
+    /* Shop grid */
+    .shop-main {}
+    .shop-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .shop-count {
+      font-size: 14px;
+      color: #888;
+    }
+    .shop-sort {
+      padding: 8px 14px;
+      border: 1.5px solid #ddd;
+      border-radius: 7px;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .category-title {
+      grid-column: 1/-1;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0a0a0a;
+      padding: 20px 0 10px;
+      border-bottom: 2px solid #ffad32;
+      margin-bottom: 8px;
+    }
+    .category-title:not(:first-child) { margin-top: 20px; }
+
+    @media (max-width: 1100px) {
+      .shop-layout { grid-template-columns: 1fr; padding: 40px 24px; }
+      .shop-sidebar { position: static; display: flex; flex-wrap: wrap; gap: 10px; }
+      .filter-group { margin-bottom: 0; min-width: 140px; }
+      .shop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .shop-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  </head>
+
+  <body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="left-section">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <img src="hamburger-menu.png" alt="Menu" class="menu-icon">
+        </button>
+        <a href="index.html">
+          <img src="jiu logo.jpg" class="logo-image" alt="Jiu-Jitsu Outfitters Logo">
+        </a>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="wholesale.html" class="nav-link active">Wholesale</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="middle-section">
+        <input class="search-section" type="search" id="searchInput" placeholder="Search products…" autocomplete="off">
+        <button class="search-button" id="searchBtn" aria-label="Search">
+          <img src="search.svg" alt="Search">
+        </button>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+
+      <div class="right-section">
+        <div class="cart-section" id="cartToggle" role="button" tabindex="0" aria-label="Open cart">
+          <div class="cart-icon-wrap">
+            <img class="cart-img" src="cart-icon.png" alt="Cart">
+            <span class="cart-badge" id="cartBadge">0</span>
+          </div>
+          <span class="cart-label">Cart</span>
+        </div>
+      </div>
+    </header>
+
+     <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+    <img src="jiu logo.jpg" class="mobile-logo" alt="Logo">
+    <nav>
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link">Shop</a>
+      <a href="wholesale.html" class="mobile-nav-link">Wholesale</a>
+      <a href="about.html" class="mobile-nav-link">About Us</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </nav>
+  </aside>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header"><h3>Your Cart</h3><button class="cart-drawer-close" id="cartDrawerClose">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="cart-empty">Your cart is empty.</p></div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+      <a href="contact.html" class="btn-primary cart-checkout-btn">Checkout / Order</a>
+    </div>
+  </aside>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <p class="breadcrumb"><a href="index.html">Home</a> → Wholesale</p>
+    <h1>Products at Wholesale</h1>
+    <p>Factory-direct bulk pricing for academies &amp; brands — Minimum order 100 units per style.</p>
+  </section>
+
+  <!-- SHOP -->
+  <div class="shop-layout">
+
+    <!-- Sidebar / Filters -->
+    <aside class="shop-sidebar">
+      <div class="filter-group">
+        <h4>Category</h4>
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="gis">Gis &amp; Uniforms</button>
+        <button class="filter-btn" data-filter="rashguards">Rash Guards</button>
+        <button class="filter-btn" data-filter="gloves">Gloves</button>
+        <button class="filter-btn" data-filter="shorts">Shorts</button>
+        <button class="filter-btn" data-filter="bags">Bags</button>
+        <button class="filter-btn" data-filter="apparel">Apparel</button>
+      </div>
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <button class="filter-btn active" data-price="all">All Prices</button>
+        <button class="filter-btn" data-price="0-15">Under $15</button>
+        <button class="filter-btn" data-price="15-30">$15 – $30</button>
+        <button class="filter-btn" data-price="30+">$30+</button>
+      </div>
+    </aside>
+
+    <!-- Main Grid -->
+    <main class="shop-main">
+      <div class="shop-toolbar">
+        <span class="shop-count" id="shopCount">Showing all products</span>
+        <select class="shop-sort" id="shopSort">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name">Name: A–Z</option>
+        </select>
+      </div>
+
+      <div class="shop-grid" id="shopGrid">
+
+        <!-- GIS -->
+        <div class="category-title" id="gis">🥋 Gis &amp; Uniforms</div>
+
+        <div class="product-card" data-category="gis" data-price="25">
+          <div class="product-image-wrap">
+            <img src="Competition_BJJ_Gi.jpg" class="product-image" alt="Competition BJJ Gi">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Competition BJJ Gi (Wholesale)', 25, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Competition BJJ Gi</h3>
+            <p class="product-desc">450gsm pearl weave. IBJJF approved. Sizes A0–A5. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$25 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Competition BJJ Gi (Wholesale)', 25, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="gis" data-price="24">
+          <div class="product-image-wrap">
+            <img src="Character_judo_gi.jpg" class="product-image" alt="Judo Gi">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Judo Gi (Wholesale)', 24, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Judo Gi</h3>
+            <p class="product-desc">Heavy cotton blend, reinforced collar and sleeves. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$24 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Judo Gi (Wholesale)', 24, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="gis" data-price="24">
+          <div class="product-image-wrap">
+            <img src="Kid_judo_gi.jpg" class="product-image" alt="Kids BJJ Gi">
+            <div class="product-badge new">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Kids BJJ Gi (Wholesale)', 24, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Kids BJJ Gi</h3>
+            <p class="product-desc">Lightweight &amp; durable for young practitioners. M0–M4. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$24 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Kids BJJ Gi (Wholesale)', 24, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RASH GUARDS -->
+        <div class="category-title" id="rashguards">👕 Rash Guards &amp; Spats</div>
+
+        <div class="product-card" data-category="rashguards" data-price="17">
+          <div class="product-image-wrap">
+            <img src="Long-Sleeve-rash-guard.jpg" class="product-image" alt="Rash Guard Long">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Rash Guard Long Sleeve (Wholesale)', 17, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">Rash Guard Long Sleeve</h3>
+            <p class="product-desc">4-way stretch, anti-microbial, sublimation printed. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$17 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Rash Guard Long Sleeve (Wholesale)', 17, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="rashguards" data-price="12">
+          <div class="product-image-wrap">
+            <img src="Short-sleeved.jpg" class="product-image" alt="Rash Guard Short">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Rash Guard Short Sleeve (Wholesale)', 12, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">Rash Guard Short Sleeve</h3>
+            <p class="product-desc">Lightweight &amp; breathable for no-gi training. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$12 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Rash Guard Short Sleeve (Wholesale)', 12, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="rashguards" data-price="17">
+          <div class="product-image-wrap">
+            <img src="Rash_guards.jpg" class="product-image" alt="Spats">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Spats / Leggings (Wholesale)', 17, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Spats / Leggings</h3>
+            <p class="product-desc">Compression fit, moisture-wicking — no-gi essential. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$17 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Spats / Leggings (Wholesale)', 17, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GLOVES -->
+        <div class="category-title" id="gloves">🥊 Gloves &amp; Protection</div>
+
+        <div class="product-card" data-category="gloves" data-price="12">
+          <div class="product-image-wrap">
+            <img src="MMA_gloves.jpg" class="product-image" alt="MMA Gloves">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('MMA Gloves (Wholesale)', 12, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">MMA Gloves</h3>
+            <p class="product-desc">Open-palm, multi-layer foam. Perfect for sparring. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$12 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('MMA Gloves (Wholesale)', 12, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="gloves" data-price="12">
+          <div class="product-image-wrap">
+            <img src="Grappling_gloves.jpg" class="product-image" alt="Grappling Gloves">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Grappling Gloves (Wholesale)', 12, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">Grappling Gloves</h3>
+            <p class="product-desc">Minimal design for maximum feel on the mat. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$12 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Grappling Gloves (Wholesale)', 12, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHORTS -->
+        <div class="category-title" id="shorts">🩳 Shorts &amp; Fight Wear</div>
+
+        <div class="product-card" data-category="shorts" data-price="13">
+          <div class="product-image-wrap">
+            <img src="MMA_fight_shorts.jpg" class="product-image" alt="Fight Shorts">
+            <div class="product-badge sale">Min 100</div>
+            <button class="quick-add" onclick="addToCart('MMA Fight Shorts (Wholesale)', 13, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">MMA Fight Shorts</h3>
+            <p class="product-desc">Split seam design, quick-dry, full range of motion. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$13 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('MMA Fight Shorts (Wholesale)', 13, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGS -->
+        <div class="category-title" id="bags">🎒 Bags &amp; Accessories</div>
+
+        <div class="product-card" data-category="bags" data-price="18">
+          <div class="product-image-wrap">
+            <img src="BJJ_Gi_Bag_Pack.jpg" class="product-image" alt="Gi Bag Pack">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('BJJ Gi Bag Pack (Wholesale)', 18, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">BJJ Gi Bag Pack</h3>
+            <p class="product-desc">Spacious, durable, gym &amp; travel ready. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$18 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('BJJ Gi Bag Pack (Wholesale)', 18, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="bags" data-price="5">
+          <div class="product-image-wrap">
+            <img src="Martial_arts_belts.jpg" class="product-image" alt="BJJ Belt">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('BJJ Belt (Wholesale)', 5, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">BJJ Belt</h3>
+            <p class="product-desc">Cotton twill weave. All belt colors available. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$5 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('BJJ Belt (Wholesale)', 5, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPAREL -->
+        <div class="category-title" id="apparel">👕 Lifestyle Apparel</div>
+
+        <div class="product-card" data-category="apparel" data-price="18">
+          <div class="product-image-wrap">
+            <img src="Hoodie.jpg" class="product-image" alt="Hoodie">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('JJO Hoodie (Wholesale)', 18, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">JJO Hoodie</h3>
+            <p class="product-desc">Heavyweight fleece, embroidered logo. Gym to street. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$18 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('JJO Hoodie (Wholesale)', 18, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="apparel" data-price="10">
+          <div class="product-image-wrap">
+            <img src="Training_t-shirt.jpg" class="product-image" alt="Training T-Shirt">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Training T-Shirt (Wholesale)', 10, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★☆</div>
+            <h3 class="product-name">Training T-Shirt</h3>
+            <p class="product-desc">Moisture-wicking, sublimated print. Train in style. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$10 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Training T-Shirt (Wholesale)', 10, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="apparel" data-price="15">
+          <div class="product-image-wrap">
+            <img src="Jogger.jpg" class="product-image" alt="Jogger Pants">
+            <div class="product-badge">Min 100</div>
+            <button class="quick-add" onclick="addToCart('Jogger Pants (Wholesale)', 15, this, 100)">+ Add Min 100</button>
+          </div>
+          <div class="product-info">
+            <div class="stars">★★★★★</div>
+            <h3 class="product-name">Jogger Pants</h3>
+            <p class="product-desc">Slim tapered fit, stretchy cotton blend, side pockets. Min order 100.</p>
+            <div class="product-footer">
+              <span class="product-price">$15 <small style="font-size:12px;color:#888;font-weight:600;">/ unit</small></span>
+              <button class="btn-add" onclick="addToCart('Jogger Pants (Wholesale)', 15, this, 100)">Add 100</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end shop-grid -->
+    </main>
+  </div><!-- end shop-layout -->
+
+  <!-- CUSTOM ACADEMY GEAR BANNER -->
+  <section class="cta-banner" id="custom">
+    <div class="cta-content">
+      <h2>Custom Branding &amp; Bulk Academy Orders</h2>
+      <p>Full OEM customization: woven patches, custom embroidery, sublimation prints, private labels &amp; sizing A0–A5 / Kids. Sample orders available before bulk production.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Request Wholesale Quote</a>
+        <a href="https://wa.me/923167137606?text=Hi%20Jiu-Jitsu%20Outfitters%2C%20I%20would%20like%20to%20inquire%20about%20a%20wholesale%20or%20custom%20order." target="_blank" rel="noopener" class="btn-outline-light">💬 WhatsApp Wholesale Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="jiu logo.jpg" class="footer-logo" alt="Logo">
+        <p class="footer-brand-name">Jiu-Jitsu Outfitters</p>
+        <p class="footer-tagline">Train Hard. Gear Smart. Represent Your Journey.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jiu_jitsu_outfitters/" target="_blank" rel="noopener" class="social-link">📸 Instagram</a>
+          <a href="https://www.tiktok.com/@jiujitsuoutfitters?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener" class="social-link">🎵 TikTok</a>
+          <a href="https://web.facebook.com/profile.php?id=61592339592235" target="_blank" rel="noopener" class="social-link">📘 Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Navigate</h4>
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="shop.html" class="footer-link">Shop</a>
+        <a href="wholesale.html" class="footer-link">Wholesale</a>
+        <a href="about.html" class="footer-link">About Us</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Products</h4>
+        <a href="#gis" class="footer-link">BJJ &amp; Judo Gis</a>
+        <a href="#rashguards" class="footer-link">Rash Guards</a>
+        <a href="#gloves" class="footer-link">MMA Gloves</a>
+        <a href="#bags" class="footer-link">Gi Bags</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Business</h4>
+        <a href="wholesale.html" class="footer-link">Wholesale Program</a>
+        <a href="wholesale.html#custom" class="footer-link">Custom Academy Gear</a>
+        <a href="contact.html" class="footer-link">Request Quote</a>
+        <a href="https://wa.me/923167137606" target="_blank" rel="noopener" class="footer-link">WhatsApp Direct</a>
+      </div>
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact</h4>
+        <p class="footer-link">📧 <a href="mailto:storixamaker@gmail.com" style="color:inherit;">storixamaker@gmail.com</a></p>
+        <p class="footer-link">📞 <a href="tel:+923167137606" style="color:inherit;">+923167137606</a></p>
+        <p class="footer-link">💬 <a href="https://wa.me/923167137606" target="_blank" rel="noopener" style="color:#ffad32;font-weight:600;">Chat on WhatsApp</a></p>
+        <p class="footer-link">🌍 Ships Worldwide</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Jiu-Jitsu Outfitters. All rights reserved.</p>
+      <p>Built for fighters, by fighters. 🥋</p>
+    </div>
+  </footer>
+
+  <script src="jiu.js"></script>
+</body>
+</html>
